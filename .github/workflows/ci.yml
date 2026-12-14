@@ -38,8 +38,8 @@ jobs:
           npm run build
       - name: Test backend and independently reconcile synthetic reports
         run: |
-          ruff check server migrations tests audit
-          ruff format --check server migrations tests audit
+          ruff check api server migrations tests audit
+          ruff format --check api server migrations tests audit
           python -m pytest -q
           python -m audit.run --synthetic
       - name: Verify migrations, repeatable setup and Chrome flows

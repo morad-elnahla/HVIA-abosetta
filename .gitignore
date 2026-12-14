@@ -26,6 +26,8 @@ artifacts/
 !/web/package.json
 !/web/package-lock.json
 !/web/tsconfig.json
+!/vercel.json
+.vercel/
 *.jsonl
 *.csv
 *.parquet
