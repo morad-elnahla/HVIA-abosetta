@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="64" viewBox="0 0 232 64" role="img" aria-labelledby="cta">
+  <title id="cta">Live Demo</title>
+  <defs>
+    <linearGradient id="gold" x1=".15" y1="0" x2=".85" y2="1">
+      <stop stop-color="#ffe6ae"/>
+      <stop offset=".48" stop-color="#f4c971"/>
+      <stop offset="1" stop-color="#edb454"/>
+    </linearGradient>
+    <linearGradient id="gleam">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="inset"><rect x="2" y="1" width="228" height="58" rx="15"/></clipPath>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        .glint { animation: shine 1.15s ease-in-out .65s both }
+      }
+      @keyframes shine { from {transform:translateX(0)} to {transform:translateX(390px)} }
+    </style>
+  </defs>
+  <rect x="1" y="3" width="230" height="60" rx="16" fill="#99621e"/>
+  <rect x="1.5" y="1" width="229" height="59" rx="15.5" fill="url(#gold)" stroke="#cd943e"/>
+  <rect x="3" y="2.5" width="226" height="56" rx="14" fill="none" stroke="#fff1cb" stroke-opacity=".65"/>
+  <g clip-path="url(#inset)"><path class="glint" d="M-83 -1h61l-31 63h-61z" fill="url(#gleam)"/></g>
+  <g fill="#10253b">
+    <circle cx="35" cy="30.5" r="16.5"/>
+    <path d="M31.5 23.8 42.5 30.5 31.5 37.2Z" fill="#ffdb8b" stroke="#ffdb8b" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="119" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Live Demo</text>
+    <path d="M195 37 208 24m-12 0h12v12" fill="none" stroke="#10253b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

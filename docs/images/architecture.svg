@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="252" viewBox="0 0 1000 252" role="img" aria-labelledby="title desc">
+  <title id="title">Abo Setta system architecture</title>
+  <desc id="desc">A source snapshot flows through Python validation and ETL to a relational database. FastAPI serves reports to React. A separate audit compares independent source calculations with the API results.</desc>
+  <style>
+    text { font-family:"Segoe UI",Arial,sans-serif; text-anchor:middle; font-size:17px; fill:#445b72 }
+    .name { font-size:21px; font-weight:700; fill:#10263e }
+    .box { fill:#fff; stroke:#d7dfe7 }
+    .dark { fill:#132c45; stroke:#132c45 }
+    .white { fill:#fff }
+    .gold { fill:#f7d18e }
+    .icon { stroke:#b5791a; stroke-width:2.4; fill:none; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <rect width="1000" height="252" rx="20" fill="#f6f7f9"/>
+  <g stroke="#60778d" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M192 89h23m-7-7 7 7-7 7M395 89h23m-7-7 7 7-7 7M598 89h23m-7-7 7 7-7 7M801 89h23m-7-7 7 7-7 7"/>
+  </g>
+  <g transform="translate(94 0)">
+    <rect class="box" x="-76" y="23" width="168" height="130" rx="14"/>
+    <path class="icon" d="M-4 40h15l9 9v21H-4ZM11 40v9h9M2 56h12M2 63h8"/>
+    <text class="name" x="8" y="104">Snapshot</text>
+    <text x="8" y="131">JSON records</text>
+  </g>
+  <g transform="translate(305 0)">
+    <rect class="box" x="-84" y="23" width="168" height="130" rx="14"/>
+    <path class="icon" d="M-15 43H15L4 56V66L-4 70V56ZM11 62l4 4 8-9"/>
+    <text class="name" y="104">Python ETL</text>
+    <text y="131">Validate &amp; load</text>
+  </g>
+  <g transform="translate(508 0)">
+    <rect class="box" x="-84" y="23" width="168" height="130" rx="14"/>
+    <g class="icon">
+      <ellipse cy="46" rx="15" ry="6"/>
+      <path d="M-15 46v19c0 8 30 8 30 0V46M-15 56c0 8 30 8 30 0"/>
+    </g>
+    <text class="name" y="104">Warehouse</text>
+    <text y="131">Postgres / SQLite</text>
+  </g>
+  <g transform="translate(711 0)">
+    <rect class="dark" x="-84" y="23" width="168" height="130" rx="14"/>
+    <path class="icon" style="stroke:#f7ca7d" d="M-9 46l-10 10 10 10M9 46l10 10-10 10M4 41l-8 30"/>
+    <text class="name white" y="104">FastAPI</text>
+    <text class="gold" y="131">Report queries</text>
+  </g>
+  <g transform="translate(899 0)">
+    <rect class="dark" x="-72" y="23" width="156" height="130" rx="14"/>
+    <path class="icon" style="stroke:#f7ca7d" d="M-11 41h34v24h-34ZM6 65v6M-2 71h16M-4 58l7-7 6 4 8-8"/>
+    <text class="name white" x="6" y="104">React</text>
+    <text class="gold" x="6" y="131">Arabic dashboard</text>
+  </g>
+  <path d="M102 153v42q0 10 10 10h95M711 153v42q0 10-10 10h-90" fill="none" stroke="#26816c" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M200 199l7 6-7 6M618 199l-7 6 7 6" fill="none" stroke="#26816c" stroke-width="2.5"/>
+  <rect x="214" y="180" width="391" height="50" rx="12" fill="#e3f3ec" stroke="#a5d6c3"/>
+  <path class="icon" style="stroke:#14705b" d="M237 204l6 6 12-13"/>
+  <text x="424" y="211" style="fill:#125843;font-weight:600;font-size:18px">Independent source-to-API checks</text>
+</svg>

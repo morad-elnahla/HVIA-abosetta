@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 38" width="568" height="38" role="img" aria-labelledby="title">
+  <title id="title">React, TypeScript, Python, FastAPI and PostgreSQL</title>
+  <style>
+    text { font:600 16px "Segoe UI",Arial,sans-serif; fill:#233d59 }
+    rect { fill:#f7f9fb; stroke:#d9e0e7 }
+    @media(prefers-color-scheme:dark) {
+      rect { fill:#1b2c41; stroke:#374d65 }
+      text { fill:#f3f5f9 }
+    }
+  </style>
+  <g transform="translate(1 1)">
+    <rect width="86" height="36" rx="9"/>
+    <g transform="translate(19 18)" fill="none" stroke="#1686b0" stroke-width="1.4">
+      <ellipse rx="10" ry="4"/><ellipse rx="10" ry="4" transform="rotate(60)"/>
+      <ellipse rx="10" ry="4" transform="rotate(-60)"/><circle r="1.5" fill="#1686b0"/>
+    </g>
+    <text x="35" y="23.5">React</text>
+  </g>
+  <g transform="translate(95 1)">
+    <rect width="126" height="36" rx="9"/>
+    <path d="M10 9H28V27H10Z" fill="#2d6fb5"/>
+    <path d="M12 17h7m-3.5 0v8m10-7c-5-3-7 2-3 3s2 6-3 3" stroke="white" stroke-width="1.6" fill="none"/>
+    <text x="35" y="23.5">TypeScript</text>
+  </g>
+  <g transform="translate(229 1)">
+    <rect width="96" height="36" rx="9"/>
+    <path d="M10 22v-6q0-2 3-2h8v-1h-6v-2q0-3 4-3h2q4 0 4 4v3q0 3-4 3h-4q-4 0-4 4Z" fill="#3576a4"/>
+    <path d="M29 14v6q0 2-3 2h-8v1h6v2q0 3-4 3h-2q-4 0-4-4v-3q0-2 4-2h4q4 0 4-5Z" fill="#e8af34"/>
+    <circle cx="18" cy="10.5" r="1" fill="white"/><circle cx="21" cy="25.5" r="1" fill="white"/>
+    <text x="35" y="23.5">Python</text>
+  </g>
+  <g transform="translate(333 1)">
+    <rect width="104" height="36" rx="9"/>
+    <circle cx="19" cy="18" r="10" fill="#078779"/>
+    <path fill="white" d="M20.8 9.8 13 19h5l-1.4 7.3L25 16h-5Z"/>
+    <text x="35" y="23.5">FastAPI</text>
+  </g>
+  <g transform="translate(445 1)">
+    <rect width="122" height="36" rx="9"/>
+    <g fill="none" stroke="#467fa9" stroke-width="1.85">
+      <ellipse cx="18" cy="12" rx="8" ry="3.3"/>
+      <path d="M10 12v12c0 4.5 16 4.5 16 0V12M10 18c0 4.5 16 4.5 16 0"/>
+    </g>
+    <text x="33" y="23.5">PostgreSQL</text>
+  </g>
+</svg>
