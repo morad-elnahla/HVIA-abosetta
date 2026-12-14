@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: hvia-abosetta
+    plan: free
+    branch: main
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_MODE
+        value: showcase
+      - key: DATABASE_URL
+        sync: false

@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: abo
+      POSTGRES_USER: abo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a random alphanumeric local database password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U abo -d abo"]
+      interval: 4s
+      timeout: 5s
+      retries: 15
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8000"
+    environment:
+      APP_ENV: development
+      APP_MODE: ${APP_MODE:-private}
+      DATABASE_URL: postgresql://abo:${POSTGRES_PASSWORD}@db:5432/abo
+      PORT: 8000
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh","-c","python -m alembic upgrade head && exec python -m uvicorn server.main:app --host 0.0.0.0 --port 8000 --no-access-log"]
+volumes:
+  pgdata:

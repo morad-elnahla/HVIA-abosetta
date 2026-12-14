@@ -1,0 +1,58 @@
+name: Release verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install locked dependencies
+        run: |
+          python -m pip install -r requirements-dev.lock
+          python -m pip check
+          npm --prefix web ci --no-audit --no-fund
+      - name: Check TypeScript, formatting and production assets
+        working-directory: web
+        run: |
+          npm run lint
+          npx --no-install prettier --check src tests *.ts *.js
+          npx --no-install tsc --noEmit
+          npm run build
+      - name: Test backend and independently reconcile synthetic reports
+        run: |
+          ruff check server migrations tests audit
+          ruff format --check server migrations tests audit
+          python -m pytest -q
+          python -m audit.run --synthetic
+      - name: Verify migrations, repeatable setup and Chrome flows
+        env:
+          APP_MODE: showcase
+          ABO_TEST_MODE: showcase
+        run: |
+          python -m alembic upgrade head
+          python -m alembic check
+          python -m server.cli showcase
+          python -m server.cli showcase
+          python -m uvicorn server.main:app --host 127.0.0.1 --port 8000 --no-access-log &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health
+          npm --prefix web test

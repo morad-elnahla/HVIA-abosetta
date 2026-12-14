@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@import "@fontsource-variable/inter/index.css";
+@theme {
+  --font-sans: "Inter Variable", "IBM Plex Sans Arabic", sans-serif;
+  --color-navy: #142b47;
+  --color-ink: #10233d;
+  --color-gold: #dbb675;
+  --color-muted: #68768a;
+  --color-teal: #0b8a7d;
+  --color-blue: #447de0;
+  --color-amber: #d89632;
+  --color-violet: #8765cd;
+  --color-negative: #c5424a;
+  --color-positive: #08785c;
+  --color-surface: #fff;
+  --color-base: #f6f7f9;
+  --color-border: #e4e8ee;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+:root {
+  --rail: #0f243e;
+  --subtle: #f6f8fb;
+  --faint: #99a6b8;
+  --line: #edf0f4;
+  --chart-a: #0b9386;
+  --chart-b: #d8a355;
+  --slice-a: #193858;
+  --slice-b: #21a798;
+  --slice-c: #deb267;
+  --slice-d: #98b1cf;
+  --shadow: 0 2px 5px #162b4604, 0 1px 2px #162b4604;
+  --float: 0 10px 40px #1329471a;
+  --radius: 17px;
+  --control: 10px;
+  --gap: 20px;
+  --pad: clamp(20px, 2.25vw, 44px);
+  --side: 244px;
+  --bar: 76px;
+  --ease: 180ms ease;
+  --sm: 13px;
+  --text: 15px;
+  --heading: 19px;
+}
+@media (max-width: 1280px) {
+  :root {
+    --side: 216px;
+    --gap: 16px;
+    --pad: 22px;
+  }
+}
+@media (max-width: 820px) {
+  :root {
+    --gap: 14px;
+    --pad: 18px;
+    --bar: 64px;
+    --radius: 14px;
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --gap: 12px;
+    --pad: 14px;
+    --text: 14px;
+    --heading: 17px;
+    --sm: 12px;
+  }
+}
