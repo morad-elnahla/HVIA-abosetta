@@ -1,6 +1,6 @@
 # Reporting contract
 
-This contract covers the v4 backup and analytical pipeline v4.3. Use the [reproduction procedure](README.md#verification) alongside this document. The protected API returns amounts in EGP. A null ratio, empty cohort rate or unsupported measurement means unavailable.
+This contract covers the v4 backup and analytical pipeline v4.3. Use the [reproduction procedure](DEVELOPMENT.md#verification) alongside this document. The protected API returns amounts in EGP. A null ratio, empty cohort rate or unsupported measurement means unavailable.
 
 ## Scope and time
 

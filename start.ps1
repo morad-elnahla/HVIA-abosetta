@@ -1,3 +1,5 @@
+param([ValidateRange(1, 65535)][int]$Port = 8000)
+
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 if (!(Test-Path .venv/Scripts/python.exe)) {
@@ -25,4 +27,4 @@ if ($mode -eq 'showcase') {
     .venv/Scripts/python -m server.cli bootstrap
 }
 if ($LASTEXITCODE) {throw 'Local bootstrap failed'}
-.venv/Scripts/python -m uvicorn server.main:app --host 127.0.0.1 --port 8000 --no-access-log
+.venv/Scripts/python -m uvicorn server.main:app --host 127.0.0.1 --port $Port --no-access-log
