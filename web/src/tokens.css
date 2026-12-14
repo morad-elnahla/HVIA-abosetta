@@ -6,47 +6,49 @@
 @import "@fontsource-variable/inter/index.css";
 @theme {
   --font-sans: "Inter Variable", "IBM Plex Sans Arabic", sans-serif;
-  --color-navy: #142b47;
-  --color-ink: #10233d;
-  --color-gold: #dbb675;
-  --color-muted: #68768a;
-  --color-teal: #0b8a7d;
-  --color-blue: #447de0;
-  --color-amber: #d89632;
-  --color-violet: #8765cd;
+  --color-navy: #11263b;
+  --color-ink: #0c1b30;
+  --color-gold: #f0c577;
+  --color-muted: #536075;
+  --color-teal: #008864;
+  --color-blue: #1c75ef;
+  --color-amber: #d8810c;
+  --color-violet: #7c47dc;
   --color-negative: #c5424a;
   --color-positive: #08785c;
   --color-surface: #fff;
-  --color-base: #f6f7f9;
-  --color-border: #e4e8ee;
+  --color-base: #f6f3f0;
+  --color-border: #e6e3e2;
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
 }
 :root {
-  --rail: #0f243e;
-  --subtle: #f6f8fb;
+  --rail: #101f30;
+  --subtle: #f6f6f7;
   --faint: #99a6b8;
-  --line: #edf0f4;
-  --chart-a: #0b9386;
-  --chart-b: #d8a355;
-  --slice-a: #193858;
-  --slice-b: #21a798;
-  --slice-c: #deb267;
-  --slice-d: #98b1cf;
-  --shadow: 0 2px 5px #162b4604, 0 1px 2px #162b4604;
-  --float: 0 10px 40px #1329471a;
-  --radius: 17px;
-  --control: 10px;
-  --gap: 20px;
-  --pad: clamp(20px, 2.25vw, 44px);
-  --side: 244px;
-  --bar: 76px;
-  --ease: 180ms ease;
+  --line: #eeecec;
+  --chart-a: #009963;
+  --chart-b: #ed960c;
+  --slice-a: #e5a12e;
+  --slice-b: #4861ab;
+  --slice-c: #98a8ca;
+  --slice-d: #cbd3e3;
+  --shadow:
+    0 2px 3px #53361c0a, 0 6px 13px -6px #714a2730, 0 1px 0 #ffffffcf inset;
+  --float: 0 5px 12px #3126170b, 0 16px 46px #1329471c;
+  --radius: 20px;
+  --control: 12px;
+  --gap: clamp(16px, 1.24vw, 24px);
+  --pad: clamp(24px, 2vw, 42px);
+  --side: clamp(224px, 15.8vw, 274px);
+  --bar: clamp(68px, 4.7vw, 80px);
+  --curve: cubic-bezier(0.2, 0.72, 0.22, 1);
+  --ease: 180ms var(--curve);
   --sm: 13px;
   --text: 15px;
-  --heading: 19px;
+  --heading: clamp(18px, 1.23vw, 21px);
 }
 @media (max-width: 1280px) {
   :root {

@@ -3,7 +3,7 @@ import * as Popover from "@radix-ui/react-popover";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { twMerge } from "tailwind-merge";
-import { type ReactNode, type ComponentProps, useState } from "react";
+import { type ReactNode, type ComponentProps, useState, useId } from "react";
 import { X, ChevronDown, Check, SearchX, AlertCircle } from "lucide-react";
 
 const variants = cva("btn", {
@@ -36,15 +36,17 @@ export function Modal({
   children,
   close,
   drawer = false,
+  open = true,
 }: {
   title: string;
   children: ReactNode;
   close: () => void;
   drawer?: boolean;
+  open?: boolean;
 }) {
   return (
     <Dialog.Root
-      open
+      open={open}
       onOpenChange={(v) => {
         if (!v) close();
       }}
@@ -160,16 +162,52 @@ export function Logo() {
   );
 }
 export function Waves() {
+  const id = useId();
   return (
-    <svg className="waves" viewBox="0 0 300 200" fill="none" aria-hidden="true">
-      {Array.from({ length: 29 }, (_, i) => (
-        <path
-          key={i}
-          d={`M-20 ${150 - i * 3} C 90 ${206 - i * 5}, 180 ${-50 + i * 8}, 330 ${45 + i * 5}`}
-          stroke="currentColor"
-          strokeWidth=".65"
-        />
-      ))}
+    <svg
+      className="waves"
+      preserveAspectRatio="none"
+      viewBox="0 0 300 230"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={id + "thread"} x1="0" x2="1" y1=".65" y2=".36">
+          <stop stopColor="#cc893f" stopOpacity=".24" />
+          <stop offset=".43" stopColor="#ffe0a1" />
+          <stop offset="1" stopColor="#e7a341" stopOpacity=".65" />
+        </linearGradient>
+        <radialGradient id={id + "light"}>
+          <stop stopColor="#fff8df" />
+          <stop offset=".16" stopColor="#ffd88a" stopOpacity=".72" />
+          <stop offset=".5" stopColor="#e9b757" stopOpacity=".22" />
+          <stop offset="1" stopColor="#ebb554" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g stroke={"url(#" + id + "thread)"} strokeWidth=".76">
+        {Array.from({ length: 25 }, (_, i) => (
+          <path
+            key={i}
+            d={`M-20 ${239 - i * 4} C 63 ${216 - i * 3.15} ${85 + i * 0.4} ${146 - i * 0.8} 153 111 S 230 ${-3 + i * 4.9} 328 ${-4 + i * 3.9}`}
+          />
+        ))}
+        {Array.from({ length: 16 }, (_, i) => (
+          <path
+            key={i}
+            opacity=".72"
+            d={`M59 255 C 163 ${226 - i * 3.7} 225 ${128 + i * 5.2} 335 ${135 + i * 3.85}`}
+          />
+        ))}
+      </g>
+      <ellipse
+        cx="153"
+        cy="111"
+        rx="65"
+        ry="11"
+        transform="rotate(-31 153 111)"
+        fill={"url(#" + id + "light)"}
+      />
+      <circle cx="153" cy="111" r="15" fill={"url(#" + id + "light)"} />
     </svg>
   );
 }

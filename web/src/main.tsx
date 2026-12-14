@@ -15,7 +15,8 @@ import {
   keepPreviousData,
 } from "@tanstack/react-query";
 import {
-  LayoutDashboard,
+  House,
+  CircleHelp,
   ChartNoAxesCombined,
   Boxes,
   Users,
@@ -51,11 +52,13 @@ import { Logo, Button, Pop, Modal, Waves, Empty, Loading, Select } from "./ui";
 import { Overview, metrics } from "./Overview";
 import "./tokens.css";
 import "./app.css";
+import "./dashboard.css";
 import "./responsive.css";
+import "./motion.css";
 
 const Views = lazy(() => import("./Views"));
 const routes = [
-  ["", "نظرة عامة", LayoutDashboard],
+  ["", "الصفحة الرئيسية", House],
   ["sales", "تحليل المبيعات", ChartNoAxesCombined],
   ["inventory", "إدارة المخزون", Boxes],
   ["customers", "العملاء", Users],
@@ -294,7 +297,7 @@ function Filters({
             aria-label="تصدير التقرير"
           >
             {saved ? <Check /> : <Download />}
-            <span>{saved ? "تم التنزيل" : "تصدير"}</span>
+            <span>{saved ? "تم التنزيل" : "تصدير التقرير"}</span>
           </Button>
         }
       >
@@ -333,6 +336,7 @@ function Shell({ user }: { user: string }) {
   const [mini, collapse] = useState(() => localStorage.rail === "mini"),
     [mobile, open] = useState(false),
     [search, find] = useState(false),
+    [help, setHelp] = useState(false),
     [text, type] = useState("");
   const [loggingOut, failure] = useState(false);
   const q = new URLSearchParams();
@@ -399,11 +403,7 @@ function Shell({ user }: { user: string }) {
       <nav>
         {routes.map(([path, label, Icon], i) => (
           <div className={"navItem nav" + i} key={path}>
-            {(i === 0 || i === 5) && (
-              <small>
-                {i === 0 ? "القائمة الرئيسية" : "التحليلات والتقارير"}
-              </small>
-            )}
+            {i === 5 && <small>التقارير والتحليلات</small>}
             <NavLink
               end
               title={label}
@@ -423,16 +423,40 @@ function Shell({ user }: { user: string }) {
       <Waves />
     </>
   );
-  const results = routes.filter(([, label]) => label.includes(text.trim()));
+  const results = routes.filter(([path, label]) =>
+    (path ? label : label + " نظرة عامة").includes(text.trim()),
+  );
   return (
     <div className={mini ? "shell mini" : "shell"}>
       <aside>{side}</aside>
-      {mobile && (
-        <Modal drawer title="التنقل" close={() => open(false)}>
-          {side}
-        </Modal>
-      )}
+      <Modal drawer open={mobile} title="التنقل" close={() => open(false)}>
+        {side}
+      </Modal>
       <div className="work">
+        <svg
+          className="canopy"
+          viewBox="0 0 1400 140"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="satin" x1="0" y1="0" x2=".6" y2="1">
+              <stop stopColor="#eee2d8" stopOpacity=".12" />
+              <stop offset="1" stopColor="#fffdfb" stopOpacity=".96" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M-10 0H505 C715 39 797 126 1105 104 C859 127 785 131 556 59 C405 13 240 28 -10 74Z"
+            fill="url(#satin)"
+          />
+          <path
+            d="M474 -8 C692 20 814 125 1079 105 C893 115 823 53 680 -8Z"
+            fill="url(#satin)"
+            stroke="#fff"
+            strokeOpacity=".74"
+            strokeWidth="1.4"
+          />
+        </svg>
         <header>
           <div className="row">
             <Button
@@ -462,17 +486,21 @@ function Shell({ user }: { user: string }) {
             <span className="divider" />
             <button onClick={startSearch} className="search" aria-label="بحث">
               <Search />
-              <span>بحث في المنصة...</span>
+              <span>ابحث في النظام...</span>
               <kbd dir="ltr">Ctrl K</kbd>
             </button>
           </div>
           <div className="row account">
-            {r && (
-              <div className="fresh">
-                <i />
-                آخر تحديث للبيانات <b>{date(r.asOf, true)}</b>
-              </div>
-            )}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="guideBtn"
+              aria-label="دليل الاستخدام"
+              title="دليل الاستخدام"
+              onClick={() => setHelp(true)}
+            >
+              <CircleHelp />
+            </Button>
             <Button
               variant="ghost"
               size="icon"
@@ -488,7 +516,10 @@ function Shell({ user }: { user: string }) {
               trigger={
                 <button className="profile" aria-label="قائمة الحساب">
                   <i>م</i>
-                  <span>{user === "demo" ? "عرض تجريبي" : "مدير النظام"}</span>
+                  <span>
+                    {user === "demo" ? "عرض تجريبي" : "مدير النظام"}
+                    {r && <small>تحديث {date(r.asOf, true)}</small>}
+                  </span>
                   <ChevronDown />
                 </button>
               }
@@ -522,16 +553,19 @@ function Shell({ user }: { user: string }) {
           </div>
         </header>
         <main
-          className={"page " + (isFetching ? "updating" : "")}
+          key={route}
+          className={
+            "page " + (isFetching ? "updating" : "") + (!route ? " home" : "")
+          }
           aria-busy={isFetching}
         >
           {loggingOut && <p role="alert">تعذر تسجيل الخروج. حاول مرة أخرى.</p>}
           <div className="pageTitle">
             <div>
-              <h1>{current[1]}</h1>
+              <h1>{!route && r ? "مرحبًا بك في نظام أبو ستة" : current[1]}</h1>
               {r && !route && (
                 <p className="context">
-                  المبيعات حسب تاريخ الفاتورة، قبل خصم المرتجعات
+                  نظرة شاملة على أداء المبيعات والفواتير والعمليات.
                 </p>
               )}
               {r && (
@@ -603,31 +637,61 @@ function Shell({ user }: { user: string }) {
           )}
         </main>
       </div>
-      {search && (
-        <Modal title="البحث في المنصة" close={() => find(false)}>
-          <span className="input">
+      <Modal open={help} title="دليل الاستخدام" close={() => setHelp(false)}>
+        <div className="helpList">
+          <div>
             <Search />
-            <input
-              autoFocus
-              placeholder="ابحث عن صفحة..."
-              value={text}
-              onChange={(e) => type(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && results[0]) go(results[0][0]);
-              }}
-            />
-          </span>
-          <div className="options">
-            {results.map(([s, l, I]) => (
-              <button key={s} onClick={() => go(s)}>
-                <I />
-                {l}
-              </button>
-            ))}
-            {!results.length && <Empty text="لم نعثر على صفحة بهذا الاسم" />}
+            <p>
+              <b>الوصول السريع</b>اضغط على البحث أو استخدم{" "}
+              <bdi dir="ltr">Ctrl K</bdi> للانتقال إلى أي صفحة.
+            </p>
           </div>
-        </Modal>
-      )}
+          <div>
+            <CalendarDays />
+            <p>
+              <b>تخصيص التقرير</b>اختر الفترة والفرع. اضغط على اسم فرع أو قطاع
+              من الدائرة لتصفية النتائج.
+            </p>
+          </div>
+          <div>
+            <ChartNoAxesCombined />
+            <p>
+              <b>قراءة المؤشرات</b>اضغط على أي بطاقة لمعرفة طريقة الحساب. تُعرض
+              المبيعات حسب تاريخ الفاتورة قبل خصم المرتجعات.
+            </p>
+          </div>
+          <div>
+            <Download />
+            <p>
+              <b>تصدير البيانات</b>استخدم زر التصدير لتنزيل الملخص أو طباعة
+              الصفحة.
+            </p>
+          </div>
+        </div>
+      </Modal>
+      <Modal open={search} title="البحث في المنصة" close={() => find(false)}>
+        <span className="input">
+          <Search />
+          <input
+            autoFocus
+            placeholder="ابحث عن صفحة..."
+            value={text}
+            onChange={(e) => type(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && results[0]) go(results[0][0]);
+            }}
+          />
+        </span>
+        <div className="options">
+          {results.map(([s, l, I]) => (
+            <button key={s} onClick={() => go(s)}>
+              <I />
+              {l}
+            </button>
+          ))}
+          {!results.length && <Empty text="لم نعثر على صفحة بهذا الاسم" />}
+        </div>
+      </Modal>
     </div>
   );
 }

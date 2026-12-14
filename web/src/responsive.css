@@ -1,56 +1,32 @@
+.drawer {
+  width: min(288px, 88vw);
+  z-index: 21;
+}
+.drawerClose {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+}
+.drawerClose button {
+  color: white;
+}
+
+:is(aside, .drawer) .waves {
+  max-height: max(0px, calc(100dvh - 660px));
+}
+@media (max-height: 730px) {
+  :is(aside, .drawer) .waves {
+    opacity: 0.45;
+  }
+}
 .context {
-  font-size: 14px;
+  font-size: 17px;
+  font-weight: 500;
   margin-top: 3px;
-}
-.pageTitle {
-  align-items: center;
-}
-.navItem a {
-  font-size: 16px;
-}
-.metricTitle {
-  font-size: 16px;
-  color: #364c64;
-}
-.metric {
-  padding-bottom: 22px;
-}
-.value {
-  margin-top: 13px;
-}
-.change {
-  margin-top: 15px;
-}
-.spark {
-  left: 20px;
-  bottom: 19px;
-}
-.fresh,
-.legend {
-  font-weight: 500;
-}
-.tile {
-  border-radius: 11px;
-}
-.delta {
-  font-size: 13px;
-}
-.donut small {
-  max-width: 116px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.donutPanel .breakdown button {
-  font-weight: 500;
+  color: #425069;
 }
 .recharts-cartesian-axis-tick-value {
   font-weight: 500;
-}
-@media (max-width: 960px) {
-  .context {
-    display: none;
-  }
 }
 @media (min-width: 801px) {
   .mini {
@@ -97,91 +73,136 @@
     display: flex;
   }
 }
-@media (max-width: 1400px) {
-  .metric {
-    padding: 17px;
+@media (max-width: 1450px) {
+  .periodNote {
+    font-size: 13px;
   }
   .spark {
-    left: 10px;
-    transform-origin: left bottom;
-    transform: scale(0.85);
+    left: 12px;
+    transform: scale(0.8);
   }
-  .metricTitle {
-    font-size: 15px;
+  .summaries .panel {
+    padding-inline: 14px;
   }
-  .value {
-    letter-spacing: -0.8px;
+  .leaders .productGrid {
+    gap: 7px;
+    grid-template-columns: minmax(0, 2.35fr) minmax(30px, 1fr) auto;
+    font-size: 13px;
+  }
+  .productGrid b {
+    font-size: 13px;
+    min-width: 76px;
+  }
+  .periods .row {
+    padding: 10px 7px;
+    gap: 5px;
+  }
+  .periods .tile {
+    height: 30px;
+    width: 30px;
   }
 }
-@media (max-width: 1220px) {
-  .spark {
-    transform: scale(0.68);
-  }
-  .metric {
-    padding: 15px;
-  }
-  .change {
-    gap: 5px;
-    font-size: 11px;
-  }
-  .metricTitle {
-    gap: 9px;
+@media (max-width: 1250px) {
+  .context {
     font-size: 14px;
   }
-  .value {
-    font-size: 22px;
-  }
-  .fresh {
-    font-size: 12px;
-  }
-  header > .row {
-    gap: 10px;
-  }
-  .panel:not(.metric, .flush) {
-    padding: 18px;
-  }
-}
-@media (max-width: 960px) {
-  .fresh {
-    display: none;
-  }
-  .mobileFresh {
-    display: block;
-    font-size: var(--sm);
-  }
-  .metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .metric {
-    padding: 17px;
-  }
-  .spark {
-    transform: scale(1);
-    left: 16px;
-  }
-  .value {
-    font-size: 25px;
-  }
-  .duo {
-    grid-template-columns: minmax(0, 1.6fr) minmax(275px, 1fr);
+  h1 {
+    font-size: 26px;
   }
   .filters {
     gap: 7px;
   }
   .filters > .btn {
     padding: 0 10px;
+    font-size: 14px;
   }
-  .productGrid {
-    grid-template-columns: 1.3fr 0.7fr 1fr;
+  .spark {
+    transform: scale(0.68);
+    left: 9px;
   }
-  .productGrid > :last-child {
-    display: none;
+  .metricTitle {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .metric .tile {
+    height: 34px;
+    width: 34px;
+  }
+  .duo {
+    grid-template-columns: minmax(0, 1.57fr) minmax(314px, 1fr);
+  }
+  .summaries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .performance {
+    grid-column: 1/-1;
+  }
+  .salesSummary {
+    grid-template-columns: 1.9fr 1fr;
+    min-height: 94px;
+  }
+  .periods {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .periods .row {
+    justify-content: center;
+    gap: 10px;
+  }
+  .periods .row + .row {
+    border-top: 0;
+    border-right: 1px solid var(--color-border);
+  }
+  .periods bdi {
+    font-size: 18px;
+  }
+  .growth {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 10px;
+    align-content: center;
+  }
+  .growth svg {
+    grid-row: 1/3;
   }
   .insights {
     font-size: 13px;
   }
+}
+@media (max-width: 960px) {
+  .context {
+    display: none;
+  }
+  header > .row {
+    gap: 8px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .spark {
+    transform: none;
+    left: 16px;
+  }
+  .metric {
+    min-height: 140px;
+  }
+  .metricTitle {
+    font-size: 15px;
+  }
+  .duo {
+    grid-template-columns: minmax(0, 1.45fr) minmax(285px, 1fr);
+  }
   .panelTitle {
     padding: 17px;
+  }
+  .filters .export {
+    min-width: 43px;
+  }
+  .export span {
+    display: none;
+  }
+  .insights {
+    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 800px) {
@@ -211,19 +232,6 @@
     color: #936628;
     margin-top: 4px;
   }
-  .drawer {
-    width: 265px;
-    z-index: 21;
-    animation: fade var(--ease);
-  }
-  .drawerClose {
-    position: absolute;
-    top: 4px;
-    left: 4px;
-  }
-  .drawerClose button {
-    color: white;
-  }
   .search {
     width: 39px;
     justify-content: center;
@@ -232,7 +240,8 @@
     padding: 9px;
     color: var(--color-ink);
   }
-  .search svg {
+  .search svg,
+  header .iconBtn svg {
     height: 21px;
     width: 21px;
   }
@@ -244,6 +253,7 @@
     margin-left: auto;
   }
   header {
+    margin: 0;
     padding: 0 var(--pad);
     gap: 2px;
   }
@@ -253,21 +263,10 @@
   .pageTitle {
     margin-bottom: 1px;
   }
-  .filters .export {
-    min-width: 43px;
-  }
-  .export span {
-    display: none;
-  }
-  .insights {
-    grid-template-columns: 1fr;
-  }
-  .metricTitle {
-    font-size: 15px;
-  }
 }
 @media (max-width: 730px) {
-  .duo {
+  .duo,
+  .summaries {
     grid-template-columns: minmax(0, 1fr);
   }
   .profile span,
@@ -283,11 +282,40 @@
     align-items: stretch;
     gap: 15px;
   }
-  .pageTitle > div:first-child {
+  .mobileFresh {
+    display: block;
+    font-size: var(--sm);
+  }
+  .branchBody {
+    margin-top: 8px;
+    justify-content: space-around;
+  }
+  .breakdown {
+    max-width: 276px;
+  }
+  .salesSummary {
+    grid-template-columns: 1.35fr 1fr;
+    min-height: 135px;
+  }
+  .periods {
+    grid-template-columns: auto;
+    grid-template-rows: 1fr 1fr;
+  }
+  .periods .row {
+    justify-content: flex-start;
+  }
+  .periods .row + .row {
+    border-right: none;
+    border-top: 1px solid var(--color-border);
+  }
+  .periods bdi {
+    font-size: 16px;
+  }
+  .growth {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
+  }
+  .growth strong {
+    font-size: clamp(20px, 6.3vw, 26px);
   }
   .filters > .btn {
     flex: auto;
@@ -298,11 +326,11 @@
   .chartPanel {
     min-height: 335px;
   }
-  .donutPanel {
+  .duo .donutPanel {
     min-height: 0;
   }
   .donut {
-    margin: 8px auto;
+    max-width: 184px;
   }
   .breakdown button {
     padding: 5px 0;
@@ -342,8 +370,16 @@
   }
 }
 @media (max-width: 550px) {
+  .leaders .productGrid,
+  .breakdown button {
+    min-height: 42px;
+  }
+  .duo .btn.small {
+    min-height: 38px;
+  }
   .metric {
-    padding: 13px;
+    padding: 12px;
+    min-height: 125px;
   }
   .metricTitle {
     gap: 7px;
@@ -355,23 +391,23 @@
     height: 31px;
     border-radius: 9px;
   }
-  .metric svg.lucide:not(.delta svg) {
+  .metric .tile svg {
     width: 18px;
     height: 18px;
   }
   .value {
-    font-size: clamp(16px, 4.66vw, 24px);
+    font-size: clamp(18px, 5.2vw, 24px);
     gap: 4px;
     letter-spacing: -0.6px;
-    margin-top: 13px;
+    margin-top: 8px;
   }
   .value small {
     font-size: 12px;
   }
   .change {
-    margin-top: 12px;
+    margin-top: 8px;
   }
-  .change > span:nth-child(2) {
+  .periodNote {
     display: none;
   }
   .delta {
@@ -379,18 +415,19 @@
     padding: 2px 4px;
   }
   .spark {
-    transform: scale(0.63, 0.6);
+    transform: scale(0.61, 0.53);
     left: 12px;
-    bottom: 13px;
+    bottom: 10px;
   }
   .filters {
     gap: 6px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) 41px;
   }
   .filters > .btn {
     font-size: 12px;
-    padding: 0 8px;
-    gap: 6px;
+    padding: 0 3px;
+    gap: 4px;
     min-height: 41px;
   }
   .filters > .btn svg {
@@ -403,17 +440,30 @@
   .filters .export {
     min-width: 40px;
   }
-  .filters .dateBtn {
-    font-size: 12px;
+  .filters > .dateBtn {
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.3;
   }
-  .account {
+  .filters > .btn[aria-label^="الفرع"] svg:first-child {
+    display: none;
+  }
+  .filters > .btn[aria-label^="الفرع"] span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  header .account {
     gap: 5px;
   }
   .account .divider {
-    margin-left: 5px;
+    margin-inline: 4px;
     height: 18px;
   }
-  .legend {
+  .duo .plot {
+    min-height: 180px;
+  }
+  .legend,
+  .duo .legend {
     font-size: 12px;
     gap: 13px;
   }
@@ -424,11 +474,7 @@
   .recharts-cartesian-axis-tick-value {
     font-size: 11px;
   }
-  .productGrid {
-    padding: 10px 14px;
-    font-size: 12px;
-    grid-template-columns: minmax(0, 1.28fr) 0.6fr 1fr;
-  }
+
   .productGrid > span:first-child {
     gap: 5px;
   }
@@ -446,27 +492,67 @@
     font-size: 13px;
   }
 }
+@media (min-width: 551px) and (max-width: 730px) {
+  .filters > .btn {
+    padding-inline: 6px;
+  }
+}
 @media (max-width: 380px) {
+  .leaders .productGrid {
+    grid-template-columns: minmax(0, 3fr) minmax(18px, 1fr) auto;
+    font-size: 12px;
+  }
+  .productGrid b {
+    font-size: 12px;
+    min-width: 68px;
+  }
+  .summaries h2 {
+    font-size: 16px;
+  }
+  .summaries .panel {
+    padding-inline: 11px;
+  }
+
   .spark {
     transform: scale(0.46, 0.5);
   }
   .metric {
     padding: 10px;
+    min-height: 115px;
   }
   .metricTitle {
     font-size: 12px;
   }
   .value {
-    font-size: 16px;
+    font-size: 17px;
   }
   .filters .chev {
     display: none;
   }
-  .filters > .btn {
-    padding: 0 5px;
-  }
   .mobileFresh {
     font-size: 11px;
+  }
+}
+@media (max-width: 365px) {
+  .periods .tile {
+    display: none;
+  }
+  .metricTitle {
+    min-height: 31px;
+  }
+  .filters > .dateBtn svg,
+  .account .divider {
+    display: none;
+  }
+  header .account,
+  header > .row:first-child {
+    gap: 0;
+  }
+  .periods .row {
+    gap: 4px;
+  }
+  .periods bdi {
+    font-size: 14px;
   }
 }
 @media (max-height: 800px) {
@@ -517,28 +603,6 @@
   }
 }
 
-@media (max-width: 550px) {
-  .filters {
-    display: grid;
-    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) 41px;
-  }
-  .filters > .btn {
-    padding: 0 3px;
-    gap: 4px;
-  }
-  .filters > .btn[aria-label^="الفرع"] svg:first-child {
-    display: none;
-  }
-  .filters > .btn[aria-label^="الفرع"] span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-}
-@media (max-width: 365px) {
-  .filters > .dateBtn svg {
-    display: none;
-  }
-}
 .page .accessBrand {
   display: flex;
 }

@@ -75,6 +75,81 @@ test("RTL, dashboard filters, comparison, export and drilldowns", async ({
     "true",
   );
 });
+test("dashboard help, branch distribution and sales comparison", async ({
+  page,
+}) => {
+  await signIn(page);
+  await page.locator(".guideBtn").click();
+  await expect(
+    page.getByRole("dialog", { name: "دليل الاستخدام" }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.locator(".donutPanel .btn").click();
+  await page.locator(".options").getByText("المبيعات", { exact: true }).click();
+  const total = await page.locator(".metric .value bdi").first().innerText();
+  await expect(page.locator(".ringCentre strong")).toHaveText(total);
+  const branch = page.locator(".breakdown button").first();
+  await branch.focus();
+  await expect(page.locator(".ringCentre small")).toHaveText(
+    await branch.locator("bdi").innerText(),
+  );
+  await page.locator(".salesSummary").focus();
+  await expect(page.locator(".ringCentre strong")).toHaveText(total);
+  await page.locator(".dateBtn").click();
+  await page.getByText("آخر 7 أيام", { exact: true }).click();
+  await expect(page.locator(".metric .value bdi").first()).not.toHaveText(
+    total,
+  );
+  const current = await page.locator(".metric .value bdi").first().innerText();
+  await expect(page.locator(".periods bdi").first()).toContainText(current);
+  const period = new URL(page.url()).searchParams.get("start");
+  expect(period).toBeTruthy();
+  await page.locator(".salesSummary").click();
+  await expect(page.locator(".tabs button").nth(2)).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.locator(".salesTrend .plot")).toBeVisible();
+  expect(new URL(page.url()).searchParams.get("start")).toBe(period);
+});
+test.describe("touch navigation", () => {
+  test.use({ hasTouch: true });
+  test("phone and tablet drawers with motion preferences", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await signIn(page);
+    const animation = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((el) => getComputedStyle(el).animationName);
+    expect(await animation(".salesTrend .plot")).not.toBe("none");
+    await page.locator(".hamburger").tap();
+    const drawer = page.locator(".drawer");
+    await expect(drawer).toBeVisible();
+    expect(await animation(".drawer")).not.toBe("none");
+    await drawer.locator(".nav1 a").tap();
+    await expect(drawer).toBeHidden();
+    await expect(page.locator(".records")).toBeVisible();
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.locator(".hamburger").tap();
+    await expect(drawer).toBeVisible();
+    expect(await animation(".drawer")).toBe("none");
+    await drawer.locator(".nav0 a").tap();
+    await expect(
+      page.locator(".salesTrend .plot .recharts-area-curve").first(),
+    ).toBeVisible();
+    for (const target of [
+      ".metrics",
+      ".spark",
+      ".salesTrend .plot",
+      ".meter i",
+    ]) {
+      expect(await animation(target)).toBe("none");
+    }
+  });
+});
 test("tables, navigation and persistent page refresh", async ({ page }) => {
   await signIn(page);
   for (const route of ["sales", "customers", "suppliers", "inventory"]) {

@@ -1,0 +1,176 @@
+@media (prefers-reduced-motion: no-preference) {
+  .pageTitle,
+  .metrics,
+  .page > .panel,
+  .page > .records,
+  .page > .skeleton,
+  .insights,
+  .page > .grid,
+  .page > .duo,
+  .summaries,
+  .accessForm form {
+    animation: appear 0.3s var(--curve) backwards;
+  }
+  .page > .duo {
+    animation-delay: 45ms;
+  }
+  .summaries {
+    animation-delay: 85ms;
+  }
+  .insights {
+    animation-delay: 105ms;
+  }
+  .navItem a,
+  .metric,
+  .insights button,
+  .btn,
+  .salesSummary,
+  .productGrid,
+  .alertItem,
+  .profile,
+  .link,
+  .breakdown button {
+    transition:
+      background-color var(--ease),
+      border-color var(--ease),
+      box-shadow var(--ease),
+      color var(--ease),
+      translate var(--ease),
+      scale var(--ease);
+  }
+  .navItem a.active {
+    animation: nav-in 0.25s var(--curve);
+  }
+  .navItem a svg,
+  .link svg,
+  .railSwitch svg,
+  .chev,
+  .profile > svg,
+  .growth svg,
+  .tile svg,
+  .recharts-sector {
+    transition:
+      transform 0.22s var(--curve),
+      opacity var(--ease);
+  }
+  .btn[data-state="open"] .chev,
+  .profile[data-state="open"] > svg {
+    transform: rotate(180deg);
+  }
+  .spark,
+  .salesTrend .plot {
+    animation: trace 0.5s var(--curve) backwards;
+  }
+  .donut > .recharts-responsive-container {
+    animation: ring-in 0.42s var(--curve) backwards;
+  }
+  .meter > i {
+    animation: bar-in 0.48s var(--curve) 0.08s backwards;
+  }
+  .modal[data-state="open"] {
+    animation: lift 0.22s var(--curve);
+  }
+  .pop[data-state="open"] {
+    transform-origin: var(--radix-popover-content-transform-origin);
+    animation: lift 0.17s var(--curve);
+  }
+  .drawer[data-state="open"] {
+    animation: drawer-in 0.27s var(--curve);
+  }
+  .drawer[data-state="closed"] {
+    animation: drawer-out 0.19s ease-in;
+  }
+  :is(.pop, .shade, .modal)[data-state="closed"] {
+    animation: fade 0.13s ease-in reverse;
+  }
+  @media (min-width: 1121px) {
+    .shell aside,
+    .work {
+      transition:
+        width 0.24s var(--curve),
+        margin-right 0.24s var(--curve);
+    }
+  }
+  .metrics,
+  .duo,
+  .summaries {
+    transition: opacity var(--ease);
+  }
+  :is(
+    .btn,
+    .metric,
+    .navItem a,
+    .profile,
+    .breakdown button,
+    .salesSummary
+  ):active {
+    scale: 0.98;
+  }
+  @media (hover: hover) {
+    .metric:hover,
+    .insights button:hover,
+    .filters .btn:hover {
+      translate: 0 -2px;
+    }
+    .navItem a:hover svg,
+    .link:hover svg {
+      transform: translateX(-3px);
+    }
+    .salesSummary:hover .growth svg {
+      transform: translateY(-3px);
+    }
+    .metric:hover .tile svg,
+    .alertItem:hover .tile svg,
+    .productGrid:hover .tile svg {
+      transform: scale(1.08);
+    }
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+}
+@keyframes nav-in {
+  from {
+    translate: 4px 0;
+    opacity: 0.68;
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+    scale: 0.985;
+  }
+}
+@keyframes drawer-in {
+  from {
+    translate: 100% 0;
+  }
+}
+@keyframes drawer-out {
+  to {
+    translate: 100% 0;
+  }
+}
+@keyframes trace {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes ring-in {
+  from {
+    opacity: 0.15;
+    transform: rotate(-9deg) scale(0.94);
+  }
+}
+@keyframes bar-in {
+  from {
+    transform: scaleX(0);
+  }
+}
